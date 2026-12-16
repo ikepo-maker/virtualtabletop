@@ -1,0 +1,34 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vtt
+  labels:
+    app: vtt
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: vtt
+  template:
+    metadata:
+      labels:
+        app: vtt
+    spec:
+      containers:
+        - name: vtt
+          image: IMAGEN
+          imagePullPolicy: Never
+          ports:
+            - containerPort: 8272
+          readinessProbe:
+            httpGet:
+              path: /
+              port: 8272
+            initialDelaySeconds: 10
+            periodSeconds: 5
+          livenessProbe:
+            httpGet:
+              path: /
+              port: 8272
+            initialDelaySeconds: 30
+            periodSeconds: 10
