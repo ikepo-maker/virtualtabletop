@@ -54,6 +54,7 @@ pipeline {
             steps {
                 sh '''
                     kubectl get pods -o wide
+                    kubectl get service vtt-service
                     curl -sf http://$(minikube ip):30080 > /dev/null
                     echo "VirtualTableTop responde en http://$(minikube ip):30080"
                 '''
